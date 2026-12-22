@@ -15,6 +15,7 @@ Two looks share one pipeline:
 3. Write `<work>/script.txt` — **one subtitle per line, exactly the user's line breaks**. If the script has no line breaks, split into 1–3 어절 meaning units yourself (never more than one sentence per subtitle). `**…**` = emphasis (yellow on dark / orange box on light).
 4. `~/.cache/reelkit/venv/bin/python -I SK/scripts/transcribe.py <work>/in/voice.* <work>/words.json <work>/script.txt`
 5. `python3 -I SK/scripts/align_lines.py script.txt words.json in/voice.* chunks.json` — text comes from the script, timing from speech; starts snap to real speech onsets. Where the recording differs from the script (missing/changed words) **follow the audio**, edit script.txt, and tell the user what changed.
+   Then **always** `~/.cache/reelkit/venv/bin/python -I SK/scripts/refine_align.py chunks.json in/voice.*` — syllable-level forced alignment (whisper alone puts subtitles 0.1–0.6 s early).
 6. Memes: `python3 -I SK/scripts/meme.py search <kw>…` then `meme.py get <ID> <name> <work>/memes [trim|left|right|top|bottom|x0,y0,x1,y1]`. Look at a contact sheet of candidates before choosing.
 7. Write `<work>/scenes.py` (see `assets/example_scenes_dark.py`, `assets/example_scenes_light.py`), then `python3 -I SK/scripts/build_timeline.py chunks.json scenes.py timeline.json`.
 8. Test frames: `node SK/scripts/render.js <work> page.html timeline.json 1080 1920 test "1,5,9,…"` → look at them (contact sheet) and fix overlaps/empty screens.
@@ -27,6 +28,7 @@ Two looks share one pipeline:
 ## House rules (the user asked for these — keep them)
 - Fonts: **only two** — Gothic A1 Bold (everything) + Nanum Pen Script (only character speech). Subtitles all **same size (76px)**; emphasis changes colour only.
 - Subtitle position: **centered** when the scene has no image (`text()` scenes); **fixed y=1260 under the image** otherwise. Scene changes happen exactly when a subtitle line starts, so subtitles never jump mid-line.
+- **Visuals must not run ahead of the voice**: a meme, bubble or caption appears on the line that says it (split the scene or use `@line` events), never on the lead-in line before it.
 - **No sound effects, no glitch/RGB transitions, no pop/fade animations.** Hard cuts only.
 - First ~2 s: title caption (`TITLE` in scenes.py) — white line + yellow line (dark) / black + orange box (light). Ends at the line after the hook.
 - Characters (dark): woman = coral hair `w`, man = blue hair `m`. Moods: neutral smile happy sweat annoyed cool(sunglasses) flat. Speech = white bubble with border + tail; thought = text starting `~` (cloud). Emoji-only text shows without a box.

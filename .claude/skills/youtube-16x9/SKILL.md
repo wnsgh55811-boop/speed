@@ -13,6 +13,7 @@ Template `assets/youtube.html`: off-white #F5F3EE + faint 90px grid, ink #141414
 3. `<work>/script.txt`: one subtitle per line, **≤ one sentence per subtitle**, long sentences split at meaning boundaries (12–28 chars, max 2 lines). Chapter markers on their own line before the chapter's first line: `#CH|0|오프닝`, `#CH|1|<title>` … Drop `[화면]` lines and `(예시)`/⭐ markers from spoken text (they are directions). `**line` / `**a … b**` = orange emphasis.
 4. `~/.cache/reelkit/venv/bin/python -I SK/scripts/transcribe.py in/voice.* words.json script.txt` (7 min ≈ 3 min CPU).
 5. `python3 -I SK/scripts/align_lines.py script.txt words.json in/voice.* chunks.json` → also prints real chapter timestamps.
+   Then `~/.cache/reelkit/venv/bin/python -I SK/scripts/refine_align.py chunks.json in/voice.*` to fix early subtitle starts (whisper alone is 0.1–0.6 s early).
 6. Memes via `SK/scripts/meme.py search|get` (see reel-9x16 rules: variety, no repeats, no Drake, Korean caption above, ~12 per 7 min).
 7. `scenes.py` — start from `assets/example_scenes_youtube.py` (set `MAXW, MAXH = 1100, 540`). Then `python3 -I SK/scripts/build_timeline.py chunks.json scenes.py timeline.json`. Add `"outro_n": <n>` to timeline.json only if the last chapter should read OUTRO.
 8. `node SK/scripts/render.js <work> page.html timeline.json 1920 1080 test "…"` → contact sheet → fix.

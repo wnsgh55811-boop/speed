@@ -12,6 +12,10 @@ if [ ! -x "$CACHE/venv/bin/python" ]; then
   python3 -m venv "$CACHE/venv"
   "$CACHE/venv/bin/pip" install -q faster-whisper numpy
 fi
+"$CACHE/venv/bin/python" -c "import torch, transformers" 2>/dev/null || {  # for refine_align.py
+  "$CACHE/venv/bin/pip" install -q torch --index-url https://download.pytorch.org/whl/cpu || "$CACHE/venv/bin/pip" install -q torch
+  "$CACHE/venv/bin/pip" install -q transformers
+}
 command -v ffmpeg >/dev/null || { echo "ffmpeg missing"; exit 1; }
 node -e "require('playwright')" 2>/dev/null || echo "WARN: playwright not found for node (npm i -g playwright && npx playwright install chromium)"
 python3 -c "import PIL, numpy" 2>/dev/null || echo "WARN: python3 needs pillow + numpy (pip install pillow numpy)"
