@@ -19,15 +19,17 @@ Two looks share one pipeline:
 6. Memes: `python3 -I SK/scripts/meme.py search <kw>…` then `meme.py get <ID> <name> <work>/memes [trim|left|right|top|bottom|x0,y0,x1,y1]`. Look at a contact sheet of candidates before choosing.
 7. Write `<work>/scenes.py` (see `assets/example_scenes_dark.py`, `assets/example_scenes_light.py`), then `python3 -I SK/scripts/build_timeline.py chunks.json scenes.py timeline.json`.
 8. Test frames: `node SK/scripts/render.js <work> page.html timeline.json 1080 1920 test "1,5,9,…"` → look at them (contact sheet) and fix overlaps/empty screens.
+   Then `node SK/scripts/render.js <work> page.html timeline.json 1080 1920 safe` → must be OK.
 9. Full: `node SK/scripts/render.js <work> page.html timeline.json 1080 1920 full` then
    `ffmpeg -framerate 30 -i frames/%05d.jpg -i in/voice.* -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4`
    (long renders: run in background). Fix a few scenes later with `range ranges.json` ([[t0,t1],…]) and re-encode.
 10. Thumbnail: copy `assets/thumb_dark.html` / `thumb_light.html` into <work>, edit text/visual, `node SK/scripts/shot.js thumb.html thumb.png 1080 1920`. Check the 3:4 grid crop (y 285–1635) keeps everything.
-11. Commit + push mp4 and thumbnail (repo root, names like `idasa_reelN.mp4`, `idasa_reelN_thumbnail.png`); send files; give caption in chat.
+11. Copy script.txt, scenes.py, chunks.json, memes/ to repo `projects/<name>/` and the voice to `upload/src/` (containers get wiped; this allows re-rendering later). Commit + push mp4 and thumbnail (repo root, names like `idasa_reelN.mp4`, `idasa_reelN_thumbnail.png`); send files; give caption in chat.
 
 ## House rules (the user asked for these — keep them)
-- Fonts: **only two** — Gothic A1 Bold (everything) + Nanum Pen Script (only character speech). Subtitles all **same size (76px)**; emphasis changes colour only.
-- Subtitle position: **centered** when the scene has no image (`text()` scenes); **fixed y=1260 under the image** otherwise. Scene changes happen exactly when a subtitle line starts, so subtitles never jump mid-line.
+- Fonts: **only two** — Gothic A1 Bold (everything) + Nanum Pen Script (only character speech). Subtitles all **same size (66px, light 64px)**; lines too wide for the safe zone wrap to 2 balanced lines; emphasis changes colour only.
+- **Instagram safe zone (hard rule)**: nothing under the app's buttons. Keep content in x 60–1020, y 270–1640, and below y 885 also inside x 166–914 (like/comment/share/save column). Templates already do this; do not move or enlarge things past it. `render.js … safe` must print `SAFE ZONE OK` before every full render.
+- Subtitle position: **centered** when the scene has no image (`text()` scenes); **fixed y=1150 under the image** otherwise. Scene changes happen exactly when a subtitle line starts, so subtitles never jump mid-line.
 - **Visuals must not run ahead of the voice**: a meme, bubble or caption appears on the line that says it (split the scene or use `@line` events), never on the lead-in line before it.
 - **No sound effects, no glitch/RGB transitions, no pop/fade animations.** Hard cuts only.
 - First ~2 s: title caption (`TITLE` in scenes.py) — white line + yellow line (dark) / black + orange box (light). Ends at the line after the hook.

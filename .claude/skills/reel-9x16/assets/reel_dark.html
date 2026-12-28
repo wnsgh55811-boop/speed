@@ -1,6 +1,8 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <!-- 9:16 dark reel template (dating series). Scene types: text, meme, card, icons, kakao, cta. -->
+<!-- INSTAGRAM SAFE ZONE (measured on a real Reels screen): keep everything inside x 60..1020, y 270..1640,
+     and below y 885 also inside x 168..912 (like/comment/share/save buttons). Check with: render.js ... safe -->
 <style>
 @font-face{font-family:GA1;src:url(fonts/GothicA1-Bold.ttf);font-weight:700}
 @font-face{font-family:Pen;src:url(fonts/NanumPenScript-Regular.ttf)}
@@ -9,17 +11,17 @@
 html,body{width:1080px;height:1920px;overflow:hidden;background:#111}
 #bg,#dust{position:absolute;inset:0}
 #stage{position:absolute;inset:0}
-.el{position:absolute;left:50%;top:860px;height:700px;width:1080px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.el{position:absolute;left:50%;top:825px;height:580px;width:1080px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center}
 #sub{position:absolute;left:0;right:0;display:flex;justify-content:center}
-#sub span{display:inline-block;color:#fff;background:rgba(0,0,0,.55);padding:2px 20px 8px;border-radius:6px;white-space:nowrap;line-height:1.15;font-family:GA1;font-weight:700}
+#sub span{display:inline-block;color:#fff;background:rgba(0,0,0,.55);padding:2px 20px 8px;border-radius:6px;max-width:730px;text-align:center;word-break:keep-all;text-wrap:balance;line-height:1.2;font-family:GA1;font-weight:700}
 .cap{font-family:GA1;font-weight:700;color:#fff;font-size:46px;margin-bottom:26px;text-shadow:0 2px 8px #000;letter-spacing:-1px}
-.card{width:560px;height:560px;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.card .e{font-family:Emo;font-size:330px;line-height:1}
+.card{width:450px;height:450px;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card .e{font-family:Emo;font-size:265px;line-height:1}
 .meme{border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.icons{display:flex;gap:250px;align-items:flex-end;height:560px}
+.icons{display:flex;gap:210px;align-items:flex-end;height:560px}
 .who{position:relative;width:260px;display:flex;flex-direction:column;align-items:center}
 .who svg{width:260px;height:325px}
-.say{position:absolute;bottom:370px;left:50%;transform:translateX(-50%);width:max-content;max-width:470px;font-family:Pen;color:#111;font-size:56px;text-align:center;line-height:1.08;word-break:keep-all;background:#fff;border:5px solid #111;border-radius:26px;padding:14px 26px 16px;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.say{position:absolute;bottom:370px;left:50%;transform:translateX(-50%);width:max-content;max-width:460px;font-family:Pen;color:#111;font-size:56px;text-align:center;line-height:1.08;word-break:keep-all;background:#fff;border:5px solid #111;border-radius:26px;padding:14px 26px 16px;box-shadow:0 8px 0 rgba(0,0,0,.35)}
 .say:after{content:"";position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);border:16px solid transparent;border-top:22px solid #111}
 .say:before{content:"";position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);border:11px solid transparent;border-top:16px solid #fff;z-index:1}
 .say.th{border-radius:44px}
@@ -31,7 +33,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#111}
 .say.none{display:none}
 .say .emo,.emo{font-family:Emo}
 .say .emo{font-size:70px}
-.kakao{width:920px;height:600px;display:flex;flex-direction:column;justify-content:flex-start;gap:22px;padding-top:20px}
+.kakao{zoom:.8;width:920px;height:600px;display:flex;flex-direction:column;justify-content:flex-start;gap:22px;padding-top:20px}
 .time{font-family:GA1;font-weight:700;color:#bbb;font-size:30px;align-self:flex-end;margin-right:8px}
 .row{display:flex;align-items:center;gap:18px}
 .row.out{justify-content:flex-end}
@@ -45,9 +47,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#111}
 .pill{display:flex;align-items:center;gap:22px;background:#fff;color:#111;border-radius:999px;padding:26px 54px;font-family:GA1;font-weight:700;font-size:58px;box-shadow:0 14px 50px rgba(255,255,255,.15)}
 .pill .emo{font-size:56px}
 .brand{font-family:GA1;font-weight:700;color:#ddd;font-size:40px;letter-spacing:2px}
-#title{position:absolute;left:0;right:0;top:150px;text-align:center;font-family:GA1;font-weight:700;line-height:1.12;letter-spacing:-3px;paint-order:stroke fill;-webkit-text-stroke:14px #000}
-#title .t1{font-size:118px;color:#fff}
-#title .t2{font-size:104px;color:#FEE500}
+#title{position:absolute;left:0;right:0;top:280px;text-align:center;font-family:GA1;font-weight:700;line-height:1.12;letter-spacing:-3px;paint-order:stroke fill;-webkit-text-stroke:14px #000}
+#title .t1{font-size:104px;color:#fff}
+#title .t2{font-size:92px;color:#FEE500}
 </style></head>
 <body>
 <canvas id="bg" width="1080" height="1920"></canvas>
@@ -128,9 +130,9 @@ window.renderAt=function(t){
   const stage=document.getElementById('stage'); stage.innerHTML=sceneHTML(sc,t);
   const ch=TL.chunks.find(c=>c.s<=t&&t<c.e), sub=document.getElementById('sub');
   if(!ch){sub.innerHTML='';return;}
-  sub.innerHTML=`<span style="font-size:76px${ch.b?';color:#FEE500':''}">${ch.t}</span>`;
-  const sp=sub.firstChild, wd=sp.getBoundingClientRect().width;
-  if(wd>1000) sp.style.fontSize=(76*1000/wd)+'px';
-  sub.style.top = stage.querySelector('.el') ? '1260px' : (960-sp.getBoundingClientRect().height/2)+'px';
+  sub.innerHTML=`<span style="font-size:66px${ch.b?';color:#FEE500':''}">${ch.t}</span>`;
+  const sp=sub.firstChild;
+  { const r=document.createRange(); r.selectNodeContents(sp); const w=r.getBoundingClientRect().width, c=getComputedStyle(sp); sp.style.width=Math.ceil(w+1+parseFloat(c.paddingLeft)*2)+'px'; } // box hugs wrapped text
+  sub.style.top = stage.querySelector('.el') ? '1150px' : (900-sp.getBoundingClientRect().height/2)+'px';
 };
 </script></body></html>

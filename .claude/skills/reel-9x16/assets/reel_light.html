@@ -1,6 +1,8 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <!-- 9:16 light reel template (marketing account). Scene types: text, meme, comments, dm, chart, versus, split, compare, cta -->
+<!-- INSTAGRAM SAFE ZONE (measured on a real Reels screen): keep everything inside x 60..1020, y 270..1640,
+     and below y 885 also inside x 168..912 (like/comment/share/save buttons). Check with: render.js ... safe -->
 <style>
 @font-face{font-family:GA1;src:url(fonts/GothicA1-Bold.ttf);font-weight:700}
 @font-face{font-family:GA1;src:url(fonts/GothicA1-Black.ttf);font-weight:900}
@@ -10,13 +12,14 @@
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:GA1;font-weight:700;color:var(--ink)}
 #bg{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.10) 2px,transparent 2.5px);background-size:44px 44px}
 #stage{position:absolute;inset:0}
-.el{position:absolute;left:50%;top:860px;height:700px;width:1080px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.el{position:absolute;left:50%;top:825px;height:580px;width:1080px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center}
 #sub{position:absolute;left:0;right:0;display:flex;justify-content:center}
-#sub span{display:inline-block;background:var(--ink);color:#fff;padding:6px 24px 12px;border-radius:10px;white-space:nowrap;line-height:1.15;font-size:74px}
+#sub span{display:inline-block;background:var(--ink);color:#fff;padding:6px 24px 12px;border-radius:10px;max-width:730px;text-align:center;word-break:keep-all;text-wrap:balance;line-height:1.2;font-size:64px}
 #sub span.b{background:var(--acc)}
-#title{position:absolute;left:0;right:0;top:170px;text-align:center;line-height:1.15;letter-spacing:-3px}
-#title .t1{font-size:104px;font-weight:900}
-#title .t2{display:inline-block;margin-top:10px;font-size:104px;font-weight:900;color:#fff;background:var(--acc);padding:0 26px 10px;border-radius:14px}
+#title{position:absolute;left:0;right:0;top:280px;text-align:center;line-height:1.15;letter-spacing:-3px}
+#title .t1{font-size:92px;font-weight:900}
+#title .t2{display:inline-block;margin-top:10px;font-size:88px;font-weight:900;color:#fff;background:var(--acc);padding:12px 26px 4px;border-radius:14px}
+.cm,.dm,.ch,.vs,.sp,.cp,.cta{zoom:.8}
 .emo{font-family:Emo}
 .cap{font-size:46px;margin-bottom:26px}
 .meme{border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.18);border:6px solid #fff}
@@ -121,8 +124,8 @@ window.renderAt=function(t){
   const ch=TL.chunks.find(c=>c.s<=t&&t<c.e), sub=document.getElementById('sub');
   if(!ch){sub.innerHTML='';return;}
   sub.innerHTML=`<span class="${ch.b?'b':''}">${ch.t}</span>`;
-  const sp=sub.firstChild, wd=sp.getBoundingClientRect().width;
-  if(wd>1000) sp.style.fontSize=(74*1000/wd)+'px';
-  sub.style.top= st.querySelector('.el') ? '1260px' : (960-sp.getBoundingClientRect().height/2)+'px';
+  const sp=sub.firstChild;
+  { const r=document.createRange(); r.selectNodeContents(sp); const w=r.getBoundingClientRect().width, c=getComputedStyle(sp); sp.style.width=Math.ceil(w+1+parseFloat(c.paddingLeft)*2)+'px'; } // box hugs wrapped text
+  sub.style.top= st.querySelector('.el') ? '1150px' : (900-sp.getBoundingClientRect().height/2)+'px';
 };
 </script></body></html>

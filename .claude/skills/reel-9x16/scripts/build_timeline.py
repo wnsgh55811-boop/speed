@@ -28,7 +28,7 @@ def find(anchor, frm, n=1):
     raise SystemExit(f"anchor not found after chunk {frm}: {anchor!r}")
 
 # ---- helpers for scenes.py
-MAXW, MAXH = 820, 540          # 9:16 default; 16:9 scenes.py sets MAXW, MAXH = 1100, 540
+MAXW, MAXH = 700, 450          # 9:16 default (Instagram safe zone); 16:9 scenes.py sets MAXW, MAXH = 1100, 540
 def meme(img, cap="", ov=None):
     w, h = Image.open(os.path.join(MEMES, img + ".jpg")).size
     k = min(G["MAXW"] / w, G["MAXH"] / h)
