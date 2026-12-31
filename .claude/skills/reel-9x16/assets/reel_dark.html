@@ -99,7 +99,7 @@ function dust(t){const c=document.getElementById('dust').getContext('2d');c.clea
   for(let k=0;k<14;k++){c.fillStyle=`rgba(255,255,255,${.12+r()*.3})`;const x=r()*1080,y=r()*1920,len=r()<.3?6+r()*14:0;
     if(len){c.save();c.translate(x,y);c.rotate(r()*3);c.fillRect(0,0,len,1.6);c.restore();}else{c.beginPath();c.arc(x,y,1+r()*2,0,7);c.fill();}}}
 const esc=s=>s.replace(/(\p{Extended_Pictographic}(?:‍\p{Extended_Pictographic}|️)*|♡)/gu,'<span class="emo">$1</span>');
-function cls(txt,th){ if(!txt) return 'none'; if(!/[가-힣A-Za-z0-9?!…]/.test(txt.replace(/<[^>]+>/g,''))) return 'plain'; return th?'th':''; }
+function cls(txt,th){ if(!txt) return 'none'; if(!/[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9?!…]/.test(txt.replace(/<[^>]+>/g,''))) return 'plain'; return th?'th':''; }
 function sceneHTML(sc,t){
   if(sc.type==='card') return `<div class="el">${sc.cap?`<div class="cap">${sc.cap}</div>`:''}<div class="card" style="background:radial-gradient(circle at 50% 40%,${sc.bg[0]},${sc.bg[1]})"><div class="e">${sc.emoji}</div></div></div>`;
   if(sc.type==='meme'){
